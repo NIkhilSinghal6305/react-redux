@@ -1,20 +1,23 @@
 import { useEffect } from "react";
-import axios from "./api/axiosconfig"
-import { asyncusers } from "./store/UserAction";
-import { useDispatch, useSelector } from "react-redux";
+import Nav from "./components/Nav.jsx";
+import Mainroutes from "./routes/Mainroutes.jsx";
+import { useDispatch } from "react-redux";
+import { asyncCurrentUser } from "./store/actions/userAction.jsx";
+import { asyncLoadProducts } from "./store/actions/productAction.jsx";
 const App = () => {
 
-  const data = useSelector((state) => state)
   const dispatch = useDispatch();
-  console.log(data);
-  
-  useEffect(() => {
-    dispatch(asyncusers());
+  useEffect(()=>{
+    dispatch(asyncCurrentUser())
+    dispatch(asyncLoadProducts())
   },[])
 
-
   return (
-    <div>App</div>
+    <div className="text-white font-thin w-screen h-screen bg-gray-800">
+      
+      <Nav />
+      <Mainroutes />
+    </div>
   )
 }
 

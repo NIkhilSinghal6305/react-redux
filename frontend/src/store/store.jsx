@@ -1,9 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
-import UserSlice from "./UserSlice.jsx";
-
+import userSlice from "./reducers/UserSlice";
+import productSlice  from "./reducers/ProductSlice";
+import cartSlice from "./reducers/CartSlice";
 
 export const store = configureStore({
   reducer: {
-    user: UserSlice,
+    userReducer: userSlice,
+    productReducer: productSlice
   },
 });
