@@ -1,21 +1,28 @@
 import { Route, Routes } from "react-router-dom";
-import Home from "../pages/Home.jsx";
-import Products from "../pages/Products.jsx";
-import Register from "../pages/Register.jsx";
-import Login from "../pages/Login.jsx";
-import CreateProduct from "../pages/admin/CreateProduct.jsx";
-import UpdateProduct from "../pages/admin/UpdateProduct.jsx";
-import ProductDetails from "../pages/ProductDetails.jsx";
-import PageNotFound from "../PageNotFound.jsx";
-import AdminRoute from "./AdminRoute.jsx";
 import { useSelector } from "react-redux";
-import UserProfile from "../pages/user/UserProfile.jsx";
-import Cart from "../pages/Cart.jsx";
+import { lazy, Suspense } from "react";
+
+const Home = lazy(() => import("../pages/Home.jsx"));
+const AdminRoute = lazy(() => import("./AdminRoute.jsx"));
+const Products = lazy(() => import("../pages/Products.jsx"));
+const PageNotFound = lazy(() => import("../PageNotFound.jsx"));
+const Register = lazy(() => import("../pages/Register.jsx"));
+const ProductDetails = lazy(() => import("../pages/ProductDetails.jsx"));
+const Login = lazy(() => import("../pages/Login.jsx"));
+const CreateProduct = lazy(() => import("../pages/admin/CreateProduct.jsx"));
+const UpdateProduct = lazy(() => import("../pages/admin/UpdateProduct.jsx"));
+const UserProfile = lazy(() => import("../pages/user/UserProfile.jsx"));
+const Cart = lazy(() => import("../pages/Cart.jsx"));
 
 const Mainroutes = () => {
   const { users } = useSelector((state) => state.userReducer);
   const user = useSelector((state) => state.userReducer.users);
   return (
+    <Suspense
+    fallback={
+      <h1 className="text-center text-5xl">LOADING...</h1>
+    }
+    >
     <Routes>
       <Route path="/" element={users ? <Products /> : <Home />} />
       <Route path="/register" element={<Register />} />
@@ -42,6 +49,7 @@ const Mainroutes = () => {
       <Route path="/user-profile" element={<UserProfile />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
+  </Suspense>
   );
 };
 

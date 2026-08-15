@@ -9,9 +9,12 @@ const productSlice = createSlice({
     reducers: {
         loadproducts: (state, action) => {
             state.products = action.payload;
+        },
+        loadlazyproduct: (state, action) => {
+            state.products.push(...action.payload);
         }
     }
 })
 
 export default productSlice.reducer;
-export const { loadproducts } =  productSlice.actions;
+export const { loadproducts, loadlazyproduct } =  productSlice.actions;
