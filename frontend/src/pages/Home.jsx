@@ -24,7 +24,7 @@ const Home = () => {
               to="/login"
               className="bg-blue-600 hover:bg-blue-700 px-7 py-3 rounded-lg text-lg font-semibold transition"
             >
-              Shop Now
+              Shop ................................
             </Link>
 
             <Link
