@@ -50,7 +50,7 @@ const Login = () => {
               type="email"
               placeholder="Enter your email"
               {...register("email", {
-                required: "Email is required",
+                required: "Email is required"
               })}
             />
 

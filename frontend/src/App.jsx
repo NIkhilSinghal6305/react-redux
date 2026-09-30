@@ -3,7 +3,6 @@ import Nav from "./components/Nav.jsx";
 import Mainroutes from "./routes/Mainroutes.jsx";
 import { useDispatch } from "react-redux";
 import { asyncCurrentUser } from "./store/actions/userAction.jsx";
-// import { asyncLoadProducts } from "./store/actions/productAction.jsx";
 const App = () => {
 
   const dispatch = useDispatch();
@@ -13,7 +12,6 @@ const App = () => {
 
   return (
     <div className="text-white font-thin w-screen h-screen bg-gray-800">
-      
       <Nav />
       <Mainroutes />
     </div>

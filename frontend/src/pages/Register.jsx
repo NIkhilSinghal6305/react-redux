@@ -35,20 +35,14 @@ const Register = () => {
             👤
           </div>
 
-          <h1 className="text-4xl font-bold text-white mt-4">
-            Create Account
-          </h1>
+          <h1 className="text-4xl font-bold text-white mt-4">Create Account</h1>
 
-          <p className="text-gray-400 mt-2">
-            Join us and start shopping today
-          </p>
+          <p className="text-gray-400 mt-2">Join us and start shopping today</p>
         </div>
 
         <div className="space-y-5">
           <div>
-            <label className="block text-gray-300 mb-2">
-              Username
-            </label>
+            <label className="block text-gray-300 mb-2">Username</label>
 
             <input
               className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-blue-500"
@@ -56,6 +50,15 @@ const Register = () => {
               placeholder="Enter your username"
               {...register("username", {
                 required: "Username is required",
+                pattern: {
+                  value: /^[A-Za-z_]+$/,
+                  message: "Username should contain only letters and underscore",
+                },
+
+                maxLength: {
+                  value: 15,
+                  message: "Username cannot exceed 15 characters",
+                },
               })}
             />
 
@@ -67,9 +70,7 @@ const Register = () => {
           </div>
 
           <div>
-            <label className="block text-gray-300 mb-2">
-              Email
-            </label>
+            <label className="block text-gray-300 mb-2">Email</label>
 
             <input
               className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-blue-500"
@@ -88,9 +89,7 @@ const Register = () => {
           </div>
 
           <div>
-            <label className="block text-gray-300 mb-2">
-              Password
-            </label>
+            <label className="block text-gray-300 mb-2">Password</label>
 
             <input
               className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white outline-none focus:ring-2 focus:ring-blue-500"
@@ -99,6 +98,16 @@ const Register = () => {
               autoComplete="new-password"
               {...register("password", {
                 required: "Password is required",
+                minLength: {
+                  value: 8,
+                  message: "Password must be at least 8 characters",
+                },
+
+                pattern: {
+                  value: /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).+$/,
+                  message:
+                    "Password must contain a letter, number and special character",
+                },
               })}
             />
 
@@ -118,9 +127,7 @@ const Register = () => {
         </button>
 
         <div className="mt-6 text-center">
-          <p className="text-gray-400">
-            Already have an account?
-          </p>
+          <p className="text-gray-400">Already have an account?</p>
 
           <Link
             to="/login"
